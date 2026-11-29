@@ -248,8 +248,8 @@ function aiReply(level){
   var sys=RULES+"\nYou are "+cur.persona+"\nWhere you are: the staff member's view is this. "+cur.setting+"\nFacts you know: "+(cur.facts||[]).join(" ")+
     "\nRight now you feel "+MOOD[level]+" (frustration "+level+" out of 5). Let that show in your words. "+(level<=2?"The staff member has treated you well, so you may thank them.":level>=4?"You do not feel heard yet.":"You are waiting to see whether they follow through.")+
     "\nAnswer only as "+cur.who+", in one or two short spoken sentences.";
-  var msgs=[{role:"system",content:sys}];log.forEach(function(m){msgs.push({role:m.who==="p"?"assistant":"user",content:m.text})});
-  return engine.chat.completions.create({messages:msgs,temperature:0.7,max_tokens:90}).then(function(r){var t=clean(r.choices[0].message.content);if(!t)throw new Error("empty");return t});
+  var msgs=[{role:"system",content:sys}];log.forEach(function(m){msgs.push(m.who==="p"?{role:"assistant",content:m.text}:{role:"user",content:"The staff member says: \""+m.text+"\"\nReply as "+cur.who+", the patient or family member."})});
+  return engine.chat.completions.create({messages:msgs,temperature:0.6,max_tokens:80}).then(function(r){var t=clean(r.choices[0].message.content);if(!t)throw new Error("empty");return t});
 }
 function renderGrid(){
   var box=$("scen");box.textContent="";
