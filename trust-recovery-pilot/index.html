@@ -51,12 +51,12 @@ header span{color:var(--muted);font-size:.92rem}
 .livemode .avatarbox{display:none}.livemode .stage{grid-template-columns:1fr}.livemode .meter{display:none}
 @media (max-width:700px){.stage{grid-template-columns:1fr}.avatarbox{max-width:240px}}
 </style></head><body><div class="wrap">
-<header><h1>Trust Recovery Practice Session</h1><span>Martin's Family Clothing Behavioral Lab, Jacksonville State University. Pilot demonstration.</span></header>
+<header><h1>Trust Recovery Practice Session</h1><span>Martin's Family Clothing Behavioral Lab, Jacksonville State University. Live video patient version.</span></header>
 <div class="card">
   <div class="row">
     <label>Participant code <input type="text" id="pid" maxlength="12" size="10" placeholder="P01" autocomplete="off"></label>
-    <label>Patient voice <select id="voice"></select></label>
-    <label><input type="checkbox" id="speak" checked> Patient speaks aloud</label>
+    <label hidden>Patient voice <select id="voice"></select></label>
+    <label hidden><input type="checkbox" id="speak" checked> Patient speaks aloud</label>
   </div>
   <div class="sgrid" id="scen"></div>
   <div class="curve" id="curve" aria-label="Scores by session"></div>
@@ -95,7 +95,7 @@ header span{color:var(--muted);font-size:.92rem}
   <div class="row conf" id="conf"></div>
   <div class="result" id="result"></div>
 </div>
-<p class="fine">The people and events are fictional. Do not enter real patient or staff information. Sessions marked Live video patient use a real-time AI video patient. In the other sessions the patient replies are scripted and the score is an automatic word check for demonstration. In the study, trained raters score each recording. In live video sessions your voice is sent to the avatar service so the patient can answer.</p>
+<p class="fine">The people and events are fictional. Do not enter real patient or staff information. Each session is a real-time conversation with an AI video patient. In the study, trained raters score each recording. In live video sessions your voice is sent to the avatar service so the patient can answer.</p>
 </div>
 <script>
 (function(){
@@ -118,7 +118,7 @@ var SC=[
  {n:12,kind:O,name:"Lost belongings",who:"Evelyn Shaw",look:["#e6c1a5","#d8d8d8","#6a4c93"],start:3,setting:"You are a unit manager. Mrs. Shaw says her hearing aids went missing when she was moved to a new room.",open:"My hearing aids were on the table when they moved me. Now they are gone and everyone just shrugs. I cannot hear my own doctor.",persona:"Evelyn Shaw, 79, patient whose hearing aids went missing in a room move. Upset, a little frightened, and tired of being brushed off."}
 ];
 
-var ANAM={3:"d7e0dd28-f59e-5396-afe2-35340393d57f"};
+var ANAM={1:"1381dfb5-00a4-4679-8255-71f4add6d854",2:"d032eb82-78cf-4d50-b53a-226b951483b0",3:"d7e0dd28-f59e-5396-afe2-35340393d57f",4:"d0227f96-d2fb-4719-8da5-1b193f445408",5:"9146bcce-f92c-4a56-890a-4fe051ad03dc",6:"fe1e61a5-0659-4287-a8a8-2b0ecec647d0",7:"fcc4c12e-32dc-4ba1-a6c4-5a44e0baac60",8:"9068bb3b-ea6b-4f4f-b8fd-fca9f373433c",9:"3695fd5a-b7cb-4f16-a60a-66231286519b",10:"6521eb71-4999-47a8-8471-75338ce46f8e",11:"d6442b48-d652-45a9-888d-4f263d0afb4e",12:"b24f77f0-f34c-4a5d-801d-2fc6131040cd"};
 var RUB=["Notices and names the frustration early","Offers a sincere apology and empathy","Listens and asks before solving","Sets limits with compassion and honesty","Gives a clear next step or escalates when needed"];
 var cur=SC[0],log=[],turns=[],anger=4,live=false,talking=false,used={};
 var done={};try{done=JSON.parse(localStorage.getItem("bh-public-sessions")||"{}")}catch(e){}
@@ -272,6 +272,6 @@ $("begin").addEventListener("click",begin);$("send").addEventListener("click",se
 $("say").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
 $("score").addEventListener("click",score);$("reset").addEventListener("click",function(){load(cur)});
 var q=new URLSearchParams(location.search);if(q.get("pid"))$("pid").value=q.get("pid").slice(0,12);
-var s0=parseInt(q.get("s"),10);load(SC[(s0>=1&&s0<=12)?s0-1:2]);
+var s0=parseInt(q.get("s"),10);load(SC[(s0>=1&&s0<=12)?s0-1:0]);
 })();
 </script></body></html>
