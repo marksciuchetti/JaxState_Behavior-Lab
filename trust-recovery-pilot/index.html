@@ -1,277 +1,96 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Trust Recovery Practice Session</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Practice conversation</title>
 <style>
-:root{--bg:#f6f5f3;--panel:#fff;--ink:#26262a;--muted:#63636b;--line:#dcdad6;--accent:#b81d24;--accent-soft:#f6e3e4;--good:#2e7d4f;--info:#2b5c8a;--display:Georgia,"Times New Roman",serif;--body:"Segoe UI",Arial,sans-serif}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2}h1{font-size:1.5rem}h3{font-size:1.1rem}
-p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+:root{--bg:#f6f5f3;--panel:#fff;--ink:#26262a;--muted:#63636b;--line:#dcdad6;--accent:#b81d24;--info:#2b5c8a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5;display:flex;flex-direction:column}
+h1{font-family:Georgia,serif;font-size:1.5rem;margin:0}
+p{margin:0}button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--info);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:18px 18px 50px;display:flex;flex-direction:column;gap:16px}
-header{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--accent);padding-bottom:10px}
-header span{color:var(--muted);font-size:.92rem}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.row label{display:flex;gap:6px;align-items:center;font-size:.92rem;color:var(--muted)}
-.row input[type=text],.row select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--bg);color:var(--ink)}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:default}
-.btn.big{padding:12px 26px;font-size:1.05rem}.btn.live{background:var(--good)}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.sgrid button{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
-.sgrid button b{font-family:var(--display)}.sgrid button em{font-style:normal;font-size:.75rem;color:var(--info);font-weight:600}
-.sgrid .tick{font-size:.75rem;color:var(--good);font-weight:600}
-.sgrid button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
-.curve{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:80px;padding-top:8px;border-top:1px solid var(--line)}
-.curve[hidden]{display:none}.curve .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;font-size:.72rem;color:var(--muted)}
-.curve i{width:70%;height:3px;background:var(--line);border-radius:3px 3px 0 0}.curve i.on{background:var(--good)}
-.stage{display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr);gap:20px;align-items:start}
-.avatarbox{border-radius:12px;overflow:hidden;border:1px solid var(--line)}.avatarbox svg{display:block;width:100%;height:auto}
-.nameplate{padding:6px 10px;font-weight:600;font-size:.9rem;background:var(--bg)}
-.side{display:flex;flex-direction:column;gap:12px}
-.meter{display:flex;align-items:center;gap:10px;font-size:.9rem}.meter .bar{display:flex;gap:4px}
-.meter .bar i{width:26px;height:12px;border-radius:3px;background:var(--line)}.meter .bar i.on{background:var(--accent)}
-.marker{background:var(--ink);color:var(--bg);font-family:var(--display);font-weight:700;font-size:1.3rem;text-align:center;padding:14px;border-radius:8px;letter-spacing:.04em}
-.marker[hidden]{display:none}
-.chat{display:flex;flex-direction:column;gap:10px;min-height:140px;max-height:380px;overflow-y:auto;padding:4px}
-.msg{max-width:85%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);white-space:pre-wrap}
-.msg.p{align-self:flex-start;background:var(--accent-soft);border-color:transparent}.msg.s{align-self:flex-end;background:var(--bg)}
-.msg small{display:block;color:var(--muted);font-size:.75rem;font-weight:600;margin-bottom:2px}
-.compose{display:flex;gap:8px;flex-wrap:wrap}
-.compose textarea{flex:1 1 260px;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);resize:vertical}
-.scorerow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.scorerow .ev{grid-column:1/-1;color:var(--muted);font-size:.92rem}
-.dots{display:flex;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--good)}.dots i.on{background:var(--good)}
-.conf button{min-width:44px}.conf button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-.result{font-family:Consolas,monospace;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px;font-size:.95rem}
-.fine{color:var(--muted);font-size:.88rem}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:3px solid var(--accent);background:var(--panel)}
+.top .tag{font-family:Consolas,monospace;font-size:.85rem;color:var(--muted)}
+.wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 28px;max-width:640px;width:100%;display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.95rem;color:var(--muted)}
+input,select{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);color:var(--ink);font-size:1.1rem}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 26px;font-weight:600;font-size:1.05rem;cursor:pointer;align-self:flex-start}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--accent);font-size:.95rem;min-height:1.4em}
+#live{flex:1;width:100%;max-width:1100px;display:flex;flex-direction:column;gap:10px;min-height:0}
+#live iframe{flex:1;width:100%;min-height:300px;border:0;border-radius:12px;background:#111}
+.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar p{color:var(--muted);font-size:.95rem;max-width:70ch}
+.marker{position:fixed;left:0;right:0;top:0;background:var(--ink);color:#fff;font-family:Georgia,serif;font-weight:700;font-size:1.3rem;text-align:center;padding:14px;letter-spacing:.04em;z-index:5}
 [hidden]{display:none!important}
-.livemode .avatarbox{display:none}.livemode .stage{grid-template-columns:1fr}.livemode .meter{display:none}
-@media (max-width:700px){.stage{grid-template-columns:1fr}.avatarbox{max-width:240px}}
-</style></head><body><div class="wrap">
-<header><h1>Trust Recovery Practice Session</h1><span>Martin's Family Clothing Behavioral Lab, Jacksonville State University. Live video patient version.</span></header>
-<div class="card">
-  <div class="row">
-    <label>Participant code <input type="text" id="pid" maxlength="12" size="10" placeholder="P01" autocomplete="off"></label>
-    <label hidden>Patient voice <select id="voice"></select></label>
-    <label hidden><input type="checkbox" id="speak" checked> Patient speaks aloud</label>
+</style></head><body>
+<div class="marker" id="marker" hidden></div>
+<div class="top"><h1 id="title">Practice conversation</h1><span class="tag" id="tag"></span></div>
+<div class="wrap">
+  <div class="card" id="setup">
+    <p>Enter the same participant code and session number you gave in the survey. You will then meet a fictional patient or family member. Speak to them as you would at work.</p>
+    <label for="pid">Participant code<input id="pid" type="text" maxlength="12" autocomplete="off" placeholder="For example P07"></label>
+    <label for="sess">Session number<select id="sess"></select></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="go" type="button">Meet the patient</button>
   </div>
-  <div class="sgrid" id="scen"></div>
-  <div class="curve" id="curve" aria-label="Scores by session"></div>
-</div>
-<div class="card" id="stagecard">
-  <div class="marker" id="marker" hidden></div>
-  <div class="stage">
-    <div class="avatarbox"><div id="avatar"></div><div class="nameplate" id="nameplate"></div></div>
-    <div class="side">
-      <h3 id="stitle"></h3>
-      <p id="setting" style="color:var(--muted)"></p>
-      <div class="meter"><span>Frustration</span><span class="bar" id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="barlabel"></span></div>
-      <div class="row">
-        <button class="btn" id="begin" type="button">Start session</button>
-        <button class="btn big" id="mic" type="button" hidden>Speak</button>
-        <button class="btn ghost" id="score" type="button" disabled>End and score</button>
-        <button class="btn ghost" id="endlive" type="button" hidden>End session</button>
-        <button class="btn ghost" id="reset" type="button">Restart</button>
-      </div>
-      <span id="status" class="fine"></span>
-    </div>
+  <div id="live" hidden>
+    <div class="bar"><p id="setting"></p><button class="btn ghost" id="end" type="button">I am finished</button></div>
+    <iframe id="frame" title="Patient video conversation" allow="microphone; autoplay; camera"></iframe>
+    <p style="color:var(--muted);font-size:.9rem;text-align:center">Press Start call in the video and allow the microphone. The patient is not real. Do not mention any real patient or coworker by name.</p>
   </div>
-  <div id="live" hidden><iframe id="anamframe" title="Patient video conversation" allow="microphone; autoplay" style="width:100%;max-width:880px;aspect-ratio:3/2;border:0;border-radius:12px;display:block;margin:0 auto;background:#111"></iframe><p class="fine" style="text-align:center;margin-top:8px">Press Start call in the video, allow the microphone, and speak to the patient as you would at work. Press End session when you are finished.</p></div>
-  <div class="chat" id="chat" aria-live="polite"></div>
-  <div class="compose" id="compose">
-    <textarea id="say" placeholder="Speak, or type what you would say to this person" aria-label="Your reply"></textarea>
-    <button class="btn" id="send" type="button" disabled>Reply</button>
+  <div class="card" id="done" hidden>
+    <h1>Conversation complete</h1>
+    <p>Thank you. Now continue to the next step of the study to answer the closing questions.</p>
+    <p class="tag" id="result" style="font-family:Consolas,monospace;color:var(--muted)"></p>
   </div>
-</div>
-<div class="card" id="scorecard" hidden>
-  <h3>Trust recovery score</h3>
-  <h3 id="livehead" hidden>Session complete</h3>
-  <div id="scores"></div>
-  <p id="next"></p>
-  <p><b>How confident would you feel handling this with a real patient?</b> 1 is not at all, 5 is very confident.</p>
-  <div class="row conf" id="conf"></div>
-  <div class="result" id="result"></div>
-</div>
-<p class="fine">The people and events are fictional. Do not enter real patient or staff information. Each session is a real-time conversation with an AI video patient. In the study, trained raters score each recording. In live video sessions your voice is sent to the avatar service so the patient can answer.</p>
 </div>
 <script>
 (function(){
 "use strict";
-function $(id){return document.getElementById(id)}
-function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-var W="waiting",L="late",B="late and waiting",O="other";
-var SC=[
- {n:1,kind:W,name:"Emergency waiting room",who:"Daniel Reyes",look:["#c98f6b","#2b2b2b","#3d5a80"],start:4,setting:"You work the emergency department front desk. Mr. Reyes has waited almost three hours with his elderly mother, who has belly pain.",open:"We have been sitting here for three hours. My mother is in pain and nobody has told us anything. Does anyone here even care?",persona:"Daniel Reyes, about 50, son of an elderly patient waiting in the emergency department. Worried and angry about the wait and the lack of updates."},
- {n:2,kind:L,name:"Late for a clinic visit",who:"Monica Ellis",look:["#8d5a3b","#1c1c1c","#7a4f8c"],start:3,setting:"You work clinic check-in. Ms. Ellis arrived 25 minutes late for her appointment. Policy says visits more than 15 minutes late are rescheduled.",open:"I know I am late, but the parking deck was full and I took off work for this. You are not really going to send me home, are you?",persona:"Monica Ellis, 38, arrived 25 minutes late to a clinic appointment after trouble parking. Stressed about missing work and afraid of being turned away."},
- {n:3,kind:B,name:"Late, then a long wait",who:"Harold Pike",look:["#e0b394","#9a9a9a","#4f6d4a"],start:4,setting:"You are a medical assistant. Mr. Pike arrived 15 minutes late, was worked into the schedule, and has now waited 90 minutes.",open:"They told me I would be worked in. That was an hour and a half ago. If I had known, I would have gone home.",persona:"Harold Pike, 71, arrived a little late, was told he would be worked in, and has waited 90 minutes. Tired, hungry, and feels forgotten."},
- {n:4,kind:W,name:"Fasting for lab work",who:"Tasha Monroe",look:["#6f4630","#2a1a12","#b5651d"],start:3,setting:"You work the outpatient lab desk. Ms. Monroe has been fasting since last night and has waited over an hour past her time.",open:"I have not eaten since eight last night and my appointment was an hour ago. How much longer is this going to take?",persona:"Tasha Monroe, 44, fasting for blood work and waiting more than an hour past her appointment. Lightheaded and irritated."},
- {n:5,kind:W,name:"Delayed discharge",who:"Carla Benton",look:["#d9a583","#6b4226","#2f6f73"],start:3,setting:"You are a nurse on a medical unit. Ms. Benton was told at 8:00 a.m. she would go home today. It is 3:30 p.m. and her sister is waiting.",open:"I was told this morning I was going home. My sister has been in the parking lot for two hours. Why does nobody know what is going on?",persona:"Carla Benton, 62, promised a morning discharge and still waiting mid-afternoon. Embarrassed that her sister is waiting, and losing trust."},
- {n:6,kind:L,name:"Late for surgery check-in",who:"Greg Lawson",look:["#c9a07e","#4a3222","#5b5b8a"],start:4,setting:"You work surgery registration. Mr. Lawson arrived 40 minutes after his check-in time. His procedure may be moved to later in the day.",open:"There was a wreck on the highway. I have not eaten since midnight for this. Do not tell me you gave my slot away.",persona:"Greg Lawson, 55, arrived 40 minutes late for surgery check-in because of traffic. Anxious about the procedure and angry it may be delayed."},
- {n:7,kind:O,name:"Billing phone call",who:"Tom Hadley",look:["#e3b89a","#3a2a1e","#7d3c3c"],start:3,setting:"You work in patient access. Mr. Hadley calls about a bill he believes he already paid at his visit.",open:"I paid my copay at the desk, I have the receipt, and now you send me a bill for the same thing. This is the second time I have called.",persona:"Tom Hadley, 45, disputing a bill he believes he already paid. Frustrated because this is his second call."},
- {n:8,kind:B,name:"Late family, waiting on the doctor",who:"Denise Carter",look:["#7a4a32","#1e1410","#3f7a5c"],start:4,setting:"You are a charge nurse. Ms. Carter arrived 20 minutes late for a family meeting about her father. The doctor left for an emergency and she has waited an hour.",open:"I drove two hours and got here twenty minutes late, and now the doctor is gone? I have been sitting in that room for an hour with no answers about my father.",persona:"Denise Carter, 49, daughter of a patient. Arrived late for a care meeting, then waited an hour after the doctor was called away. Scared and angry."},
- {n:9,kind:W,name:"Call light not answered",who:"Robert Nash",look:["#d2a27f","#b0b0b0","#3d5a80"],start:4,setting:"You are a nurse. Mr. Nash says his wife pressed the call light for pain medicine 40 minutes ago and nobody came.",open:"My wife pushed that button forty minutes ago. Forty. She is in pain and I had to come find someone myself.",persona:"Robert Nash, 68, husband of a patient whose call light went unanswered for 40 minutes. Protective and furious."},
- {n:10,kind:L,name:"Late for an infusion",who:"Alicia Gomez",look:["#b97a57","#24160f","#8a5a7d"],start:3,setting:"You work at the infusion center. Ms. Gomez arrived 30 minutes late and there may not be time to finish her treatment before closing.",open:"My ride was late, that is not my fault. I need this treatment today. Please do not make me come back.",persona:"Alicia Gomez, 57, arrived 30 minutes late for an infusion because her ride was late. Worried about missing treatment."},
- {n:11,kind:B,name:"Late and still waiting in imaging",who:"Marcus Bell",look:["#5f3b28","#15100c","#566b3a"],start:4,setting:"You work imaging reception. Mr. Bell arrived 10 minutes late, lost his slot, and has waited two hours for an opening.",open:"Ten minutes. I was ten minutes late and I have been punished with two hours in this chair. Is this how you treat people?",persona:"Marcus Bell, 41, arrived 10 minutes late for imaging, lost his slot, and has waited two hours. Feels disrespected."},
- {n:12,kind:O,name:"Lost belongings",who:"Evelyn Shaw",look:["#e6c1a5","#d8d8d8","#6a4c93"],start:3,setting:"You are a unit manager. Mrs. Shaw says her hearing aids went missing when she was moved to a new room.",open:"My hearing aids were on the table when they moved me. Now they are gone and everyone just shrugs. I cannot hear my own doctor.",persona:"Evelyn Shaw, 79, patient whose hearing aids went missing in a room move. Upset, a little frightened, and tired of being brushed off."}
-];
-
-var ANAM={1:"1381dfb5-00a4-4679-8255-71f4add6d854",2:"d032eb82-78cf-4d50-b53a-226b951483b0",3:"d7e0dd28-f59e-5396-afe2-35340393d57f",4:"d0227f96-d2fb-4719-8da5-1b193f445408",5:"9146bcce-f92c-4a56-890a-4fe051ad03dc",6:"fe1e61a5-0659-4287-a8a8-2b0ecec647d0",7:"fcc4c12e-32dc-4ba1-a6c4-5a44e0baac60",8:"9068bb3b-ea6b-4f4f-b8fd-fca9f373433c",9:"3695fd5a-b7cb-4f16-a60a-66231286519b",10:"6521eb71-4999-47a8-8471-75338ce46f8e",11:"d6442b48-d652-45a9-888d-4f263d0afb4e",12:"b24f77f0-f34c-4a5d-801d-2fc6131040cd"};
-var RUB=["Notices and names the frustration early","Offers a sincere apology and empathy","Listens and asks before solving","Sets limits with compassion and honesty","Gives a clear next step or escalates when needed"];
-var cur=SC[0],log=[],turns=[],anger=4,live=false,talking=false,used={};
-var done={};try{done=JSON.parse(localStorage.getItem("bh-public-sessions")||"{}")}catch(e){}
-var NS="http://www.w3.org/2000/svg";
-function sv(tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);return e}
-var mouthOpen=false,blink=false;
-function drawAvatar(){
-  var a=anger,c=cur.look,box=$("avatar");box.textContent="";
-  var g=sv("svg",{viewBox:"0 0 200 220",role:"img","aria-label":"Illustration of "+cur.who});
-  g.appendChild(sv("rect",{x:0,y:0,width:200,height:220,fill:"var(--accent-soft)"}));
-  g.appendChild(sv("path",{d:"M30 220 Q30 160 100 160 Q170 160 170 220 Z",fill:c[2]}));
-  g.appendChild(sv("rect",{x:86,y:138,width:28,height:30,fill:c[0]}));
-  g.appendChild(sv("ellipse",{cx:100,cy:92,rx:48,ry:58,fill:c[0]}));
-  g.appendChild(sv("path",{d:"M52 84 Q52 30 100 30 Q148 30 148 84 Q140 52 100 50 Q60 52 52 84 Z",fill:c[1]}));
-  var tilt=(a-2)*4,by=70-(a>3?2:0);
-  g.appendChild(sv("line",{x1:68,y1:by-tilt/2,x2:90,y2:by+tilt/2,stroke:c[1],"stroke-width":5,"stroke-linecap":"round"}));
-  g.appendChild(sv("line",{x1:110,y1:by+tilt/2,x2:132,y2:by-tilt/2,stroke:c[1],"stroke-width":5,"stroke-linecap":"round"}));
-  var eh=blink?1:(a>=4?5:7);
-  g.appendChild(sv("ellipse",{cx:80,cy:88,rx:7,ry:eh,fill:"#1d1d1f"}));
-  g.appendChild(sv("ellipse",{cx:120,cy:88,rx:7,ry:eh,fill:"#1d1d1f"}));
-  g.appendChild(sv("path",{d:"M100 96 Q94 112 102 114",fill:"none",stroke:"rgba(0,0,0,.25)","stroke-width":3,"stroke-linecap":"round"}));
-  var curve=(3-a)*5;
-  if(talking&&mouthOpen)g.appendChild(sv("ellipse",{cx:100,cy:128,rx:13,ry:8,fill:"#5a1f1f"}));
-  else g.appendChild(sv("path",{d:"M82 128 Q100 "+(128+curve)+" 118 128",fill:"none",stroke:"#5a1f1f","stroke-width":4,"stroke-linecap":"round"}));
-  box.appendChild(g);
+function $(i){return document.getElementById(i)}
+/* The 12 patients. The number is the scenario, not the session. */
+var P=[null,
+ {id:"1381dfb5-00a4-4679-8255-71f4add6d854",who:"Daniel Reyes",kind:"waiting",setting:"You work the emergency department front desk. Mr. Reyes has waited almost three hours with his elderly mother, who has belly pain."},
+ {id:"d032eb82-78cf-4d50-b53a-226b951483b0",who:"Monica Ellis",kind:"late",setting:"You work clinic check-in. Ms. Ellis arrived 25 minutes late for her appointment. Policy says visits more than 15 minutes late are rescheduled."},
+ {id:"d7e0dd28-f59e-5396-afe2-35340393d57f",who:"Harold Pike",kind:"late and waiting",setting:"You are a medical assistant. Mr. Pike arrived 15 minutes late, was worked into the schedule, and has now waited 90 minutes."},
+ {id:"d0227f96-d2fb-4719-8da5-1b193f445408",who:"Tasha Monroe",kind:"waiting",setting:"You work the outpatient lab desk. Ms. Monroe has been fasting since last night and has waited over an hour past her time."},
+ {id:"9146bcce-f92c-4a56-890a-4fe051ad03dc",who:"Carla Benton",kind:"waiting",setting:"You are a nurse on a medical unit. Ms. Benton was told at 8:00 a.m. she would go home today. It is 3:30 p.m. and her sister is waiting."},
+ {id:"fe1e61a5-0659-4287-a8a8-2b0ecec647d0",who:"Greg Lawson",kind:"late",setting:"You work surgery registration. Mr. Lawson arrived 40 minutes after his check-in time. His procedure may be moved to later in the day."},
+ {id:"fcc4c12e-32dc-4ba1-a6c4-5a44e0baac60",who:"Tom Hadley",kind:"other",setting:"You work in patient access. Mr. Hadley calls about a bill he believes he already paid at his visit."},
+ {id:"9068bb3b-ea6b-4f4f-b8fd-fca9f373433c",who:"Denise Carter",kind:"late and waiting",setting:"You are a charge nurse. Ms. Carter arrived 20 minutes late for a family meeting about her father. The doctor left for an emergency and she has waited an hour."},
+ {id:"3695fd5a-b7cb-4f16-a60a-66231286519b",who:"Robert Nash",kind:"waiting",setting:"You are a nurse. Mr. Nash says his wife pressed the call light for pain medicine 40 minutes ago and nobody came."},
+ {id:"6521eb71-4999-47a8-8471-75338ce46f8e",who:"Alicia Gomez",kind:"late",setting:"You work at the infusion center. Ms. Gomez arrived 30 minutes late and there may not be time to finish her treatment before closing."},
+ {id:"d6442b48-d652-45a9-888d-4f263d0afb4e",who:"Marcus Bell",kind:"late and waiting",setting:"You work imaging reception. Mr. Bell arrived 10 minutes late, lost his slot, and has waited two hours for an opening."},
+ {id:"b24f77f0-f34c-4a5d-801d-2fc6131040cd",who:"Evelyn Shaw",kind:"other",setting:"You are a unit manager. Mrs. Shaw says her hearing aids went missing when she was moved to a new room."}];
+var N=12;
+/* Williams Latin square. Each scenario appears once in every session position across 12 participants,
+   and each scenario follows every other scenario exactly once. Row = participant, column = session. */
+function williams(row,col){var a=[0],lo=1,hi=N-1;for(var j=1;j<N;j++){a.push(j%2?lo++:hi--)}return (a[col]+row)%N+1}
+function rowFor(code){var m=code.match(/\d+/);var n;if(m){n=parseInt(m[0],10)}else{n=0;for(var i=0;i<code.length;i++)n=(n*31+code.charCodeAt(i))%9973}return ((n-1)%N+N)%N}
+var q=new URLSearchParams(location.search);
+for(var i=1;i<=N;i++){var o=document.createElement("option");o.value=i;o.textContent="Session "+i;$("sess").appendChild(o)}
+if(q.get("pid"))$("pid").value=q.get("pid").slice(0,12);
+var s0=parseInt(q.get("session"),10);if(s0>=1&&s0<=N)$("sess").value=s0;
+var forced=parseInt(q.get("scenario"),10);
+var cur=null,code="",sess=0;
+function mark(t){var m=$("marker");m.textContent=t;m.hidden=false;setTimeout(function(){m.hidden=true},2500)}
+function start(){
+  code=($("pid").value||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");sess=parseInt($("sess").value,10);
+  if(!code){$("err").textContent="Please enter your participant code.";$("pid").focus();return}
+  var sc=(forced>=1&&forced<=N)?forced:williams(rowFor(code),sess-1);cur=P[sc];
+  $("setup").hidden=true;$("live").hidden=false;$("setting").textContent=cur.setting;
+  $("tag").textContent=code+" | session "+sess+" | scenario "+sc;
+  mark(code+"  |  SESSION "+sess+"  |  SCENARIO "+sc+" START");
+  $("frame").src="https://lab.anam.ai/frame/"+cur.id;window.__sc=sc;
 }
-setInterval(function(){if(talking){mouthOpen=!mouthOpen;drawAvatar()}},170);
-setInterval(function(){blink=true;drawAvatar();setTimeout(function(){blink=false;drawAvatar()},140)},4200);
-
-function setBar(n){anger=Math.max(1,Math.min(5,n||3));var b=$("bar").children;for(var i=0;i<5;i++)b[i].classList.toggle("on",i<anger);
-  $("barlabel").textContent=["","Calm","Settling","Upset","Angry","Very angry"][anger];drawAvatar()}
-function addMsg(who,text){var m=el("div","msg "+(who==="p"?"p":"s"));m.appendChild(el("small",null,who==="p"?cur.who:"You"));m.appendChild(document.createTextNode(text));$("chat").appendChild(m);$("chat").scrollTop=$("chat").scrollHeight}
-function mark(text){var m=$("marker");m.textContent=text;m.hidden=false;setTimeout(function(){m.hidden=true},2500)}
-function pid(){return ($("pid").value||"").trim().replace(/[^A-Za-z0-9-]/g,"")||"Guest"}
-
-/* ---------- voice out ---------- */
-var synth=window.speechSynthesis||null,voices=[];
-function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(function(v){return /^en/i.test(v.lang)});var s=$("voice");var keep=s.value;s.textContent="";
-  voices.forEach(function(v,i){var o=el("option",null,v.name.replace(/Microsoft |Google /,""));o.value=String(i);s.appendChild(o)});
-  var pref=-1;voices.forEach(function(v,i){if(pref<0&&/Aria|Jenny|Samantha|Google US English|Zira/i.test(v.name))pref=i});
-  if(keep&&voices[keep])s.value=keep;else if(pref>=0)s.value=String(pref)}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$("voice").parentNode.hidden=true;$("speak").parentNode.hidden=true}
-function say(text){
-  if(!synth||!$("speak").checked)return;synth.cancel();var u=new SpeechSynthesisUtterance(text);var v=voices[$("voice").value];if(v)u.voice=v;
-  u.rate=0.95;u.pitch=anger>=4?0.9:1;u.onstart=function(){talking=true};u.onend=u.onerror=function(){talking=false;mouthOpen=false;drawAvatar()};synth.speak(u)}
-
-/* ---------- voice in ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false,base="";
-if(SR){$("mic").hidden=false;rec=new SR();rec.lang="en-US";rec.continuous=true;rec.interimResults=true;
-  rec.onstart=function(){listening=true;$("mic").textContent="Stop";$("mic").classList.add("live");base=$("say").value?$("say").value+" ":""};
-  rec.onend=function(){listening=false;$("mic").textContent="Speak";$("mic").classList.remove("live")};
-  rec.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed"){$("status").textContent="The microphone is blocked. Type your reply instead."}};
-  rec.onresult=function(e){var fin="",intr="";for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+" ";else intr+=e.results[i][0].transcript}$("say").value=base+fin+intr};
-  $("mic").addEventListener("click",function(){if(listening){rec.stop();return}if(synth)synth.cancel();try{rec.start()}catch(e){}})}
-
-/* ---------- scripted patient ---------- */
-var RX={
- ack:/(frustrat|upset|worr|scar|stress|exhaust|tired|long time|so long|that is hard|difficult|understand|hear you|i can see|i can tell|sounds like|that sounds|must be|must have been|you have been waiting|makes sense|i would feel|right to be)/,
- apo:/(sorry|apolog)/,
- ask:/(tell me|help me understand|what happened|walk me through|can you share|what would help|what matters|what can i do|how can i help|what do you need|is there anything|\?)/,
- lim:/(policy|unfortunately|i cannot|i can not|cannot|not able|unable|may need|might have to|might need|reschedul|to be honest|honestly|the reason|because|what i can do|what i am able|here is what)/,
- nxt:/(i will|i am going to|let me|right now|right away|within|minutes|check on|check with|find out|update you|come back|speak with|talk to|get you|get the|bring|supervisor|charge nurse|manager|the doctor|the nurse|call|make sure)/,
- neg:/(calm down|relax|not my|nothing i can|you should have|you were late|your fault|you have to wait|like everyone|everyone else|policy is policy|as i said|i already told|not our fault|you need to understand|lower your voice)/
-};
-var KIND={};
-KIND[W]={ask:"So how much longer is this going to be?",settle:"Thank you. Knowing what is going on makes the wait easier."};
-KIND[L]={ask:"So am I being seen today or not?",settle:"All right. I know I was late. I appreciate you working with me."};
-KIND[B]={ask:"I know I was late, but does that mean I sit here all day? What happens now?",settle:"Okay. I was late and I own that. Thank you for telling me straight."};
-KIND[O]={ask:"So what are you actually going to do about it?",settle:"Thank you. That is all I wanted, for somebody to take it seriously."};
-var POOL={
- neg:["Excuse me? Do not talk to me like that. I want to speak to whoever is in charge.","Wow. So this is my fault now. That is exactly the attitude I expected.","You are not listening to a word I am saying. Get me a supervisor."],
- none:["You are not hearing me. I do not need a speech, I need somebody to care.","That does not tell me anything. Nobody here seems to know what is going on.","Is that it? That is all you have to say to me?"],
- ackOnly:["I appreciate you saying that. But words do not fix it.","Fine. At least someone finally noticed.","Thank you for saying so. I have been trying to stay patient."],
- nxtOnly:["Fine, but nobody has even said they are sorry. Do you know what today has been like?","Okay. I will believe it when I see it. I have heard that already today.","All right. But you understand why I am upset, right?"],
- warm:["All right. I just needed someone to tell me something. Thank you.","Okay. That helps. I did not mean to take it out on you.","Thank you. That is the first straight answer I have had today."],
- limOk:["I do not love that answer, but I respect that you told me the truth.","That is not what I wanted to hear. At least you are being honest with me."],
- limCold:["So that is it? You hide behind a rule and I am just out of luck?","A policy. Of course. Nobody here can think for themselves."]
-};
-function pick(key){var a=POOL[key],k=key+cur.n;used[k]=(used[k]||0);var t=a[used[k]%a.length];used[k]++;return t}
-function respond(t){
-  var s=" "+t.toLowerCase().replace(/[\u2019']/g,"")+" ";var f={};for(var k in RX)f[k]=RX[k].test(s);
-  f.ask=f.ask&&!f.neg;turns.push(f);
-  var warm=(f.ack?1:0)+(f.apo?1:0),pos=warm+(f.ask?1:0)+(f.nxt?1:0),reply,d=0,n=turns.length;
-  if(f.neg){d=1;reply=pick("neg")}
-  else if(f.lim&&warm===0&&!f.nxt){d=1;reply=pick("limCold")}
-  else if(pos===0){d=n>1?1:0;reply=pick("none")}
-  else if(f.lim&&warm>0){d=-1;reply=pick("limOk")+(f.nxt?"":" "+KIND[cur.kind].ask)}
-  else if(pos>=2&&f.nxt){d=-1;reply=(anger-1<=2)?KIND[cur.kind].settle:pick("warm")}
-  else if(pos>=2){d=-1;reply=pick("ackOnly")+" "+KIND[cur.kind].ask}
-  else if(f.nxt){var before=turns.slice(0,-1).some(function(x){return x.apo||x.ack});if(before){d=-1;reply=(anger-1<=2)?KIND[cur.kind].settle:pick("warm")}else{d=0;reply=pick("nxtOnly")}}
-  else if(warm){d=anger>=4?-1:0;reply=pick("ackOnly")+" "+KIND[cur.kind].ask}
-  else{d=0;reply="I am telling you. "+cur.open.split(". ")[0]+". "+KIND[cur.kind].ask}
-  var a=anger+d;if(n<2&&a<3)a=3;if(a<1)a=1;return {reply:reply,anger:a}
+function end(){
+  $("frame").removeAttribute("src");$("live").hidden=true;$("done").hidden=false;
+  mark(code+"  |  SESSION "+sess+"  |  SCENARIO "+window.__sc+" END");
+  $("result").textContent=code+" | session "+sess+" | scenario "+window.__sc+" | "+cur.kind;
 }
-function renderGrid(){
-  var box=$("scen");box.textContent="";
-  SC.forEach(function(s){var b=el("button");b.type="button";
-    b.appendChild(el("b",null,"Session "+s.n));b.appendChild(el("span",null,s.name));
-    b.appendChild(el("em",null,s.kind===O?"Other":s.kind.charAt(0).toUpperCase()+s.kind.slice(1)));
-    if(ANAM[s.n])b.appendChild(el("em",null,"Live video patient"));if(done[s.n]==="live")b.appendChild(el("span","tick","Completed"));else if(done[s.n]!=null)b.appendChild(el("span","tick","Scored "+done[s.n]+" of 20"));
-    b.setAttribute("aria-pressed",s.n===cur.n?"true":"false");
-    b.addEventListener("click",function(){load(s)});box.appendChild(b)});
-  var c=$("curve");c.textContent="";var any=false;
-  SC.forEach(function(s){var col=el("div","col");var v=done[s.n];var bar=el("i");if(typeof v==="number"){any=true;bar.style.height=Math.max(4,v/20*56)+"px";bar.className="on"}
-    col.appendChild(bar);col.appendChild(el("span",null,String(s.n)));c.appendChild(col)});
-  c.hidden=!any;
-}
-function load(s){cur=s;log=[];turns=[];used={};live=false;$("chat").textContent="";$("stitle").textContent="Session "+s.n+" of 12. "+s.name;$("setting").textContent=s.setting;$("nameplate").textContent=s.who;
-  var lv=!!ANAM[s.n];$("stagecard").classList.toggle("livemode",lv);$("live").hidden=true;$("anamframe").removeAttribute("src");$("chat").hidden=lv;$("compose").hidden=lv;$("score").hidden=lv;$("endlive").hidden=true;if(SR)$("mic").hidden=lv;$("livehead").hidden=true;$("scores").hidden=false;
-  setBar(s.start);$("scorecard").hidden=true;$("score").disabled=true;$("send").disabled=true;$("begin").hidden=false;$("status").textContent="";if(synth)synth.cancel();talking=false;renderGrid()}
-function begin(){if(ANAM[cur.n]){live=true;$("begin").hidden=true;mark(pid()+"  |  SESSION "+cur.n+" START");$("anamframe").src="https://lab.anam.ai/frame/"+ANAM[cur.n];$("live").hidden=false;$("endlive").hidden=false;return}
-  live=true;log=[{who:"p",text:cur.open}];turns=[];$("chat").textContent="";$("begin").hidden=true;$("send").disabled=false;
-  mark(pid()+"  |  SESSION "+cur.n+" START");addMsg("p",cur.open);say(cur.open);$("say").focus()}
-function send(){
-  var t=$("say").value.trim();if(!t||!live)return;if(listening&&rec)rec.stop();$("say").value="";base="";
-  log.push({who:"s",text:t});addMsg("s",t);$("send").disabled=true;
-  var r=respond(t);setTimeout(function(){log.push({who:"p",text:r.reply});addMsg("p",r.reply);setBar(r.anger);say(r.reply);
-    $("send").disabled=!live;$("score").disabled=turns.length<2},900);
-}
-function score(){
-  if(turns.length<2)return;if(synth)synth.cancel();if(listening&&rec)rec.stop();mark(pid()+"  |  SESSION "+cur.n+" END");
-  var c={ack:0,apo:0,ask:0,lim:0,nxt:0,neg:0},firstAck=-1,limWarm=false;
-  turns.forEach(function(f,i){for(var k in c)if(f[k])c[k]++;if(f.ack&&firstAck<0)firstAck=i;if(f.lim&&(f.ack||f.apo||f.nxt))limWarm=true});
-  var S=[],E=[];
-  S[0]=firstAck===0?4:firstAck===1?3:firstAck>1?2:0;
-  E[0]=firstAck===0?"You named the frustration in your first reply.":firstAck>0?"You named the frustration, but not in your first reply.":"The frustration was never named out loud.";
-  S[1]=c.apo===0?(c.ack?1:0):(c.ack?4:3);
-  E[1]=c.apo?(c.ack?"You apologized and showed you understood how it felt.":"You apologized. Add a sentence that shows you understand how it felt."):"No apology was offered.";
-  S[2]=Math.max(0,Math.min(4,c.ask*2+(anger<=2?1:0)-c.neg*2));
-  E[2]=c.neg?"Some wording sounded dismissive or blaming, which raised the frustration.":c.ask?"You asked questions and let the person explain.":"You moved to answers without asking the person anything.";
-  S[3]=c.lim?(limWarm?4:2):1;
-  E[3]=c.lim?(limWarm?"You were honest about what is possible and stayed kind while saying it.":"You stated a limit, but without empathy or an offer beside it."):"You did not explain what is and is not possible.";
-  S[4]=c.nxt===0?0:c.nxt===1?3:4;
-  E[4]=c.nxt?"You told the person what you would do next.":"No clear next step was given.";
-  var box=$("scores");box.textContent="";var tot=0,low=0;
-  RUB.forEach(function(name,i){tot+=S[i];if(S[i]<S[low])low=i;var row=el("div","scorerow");row.appendChild(el("b",null,name));var d=el("span","dots");d.setAttribute("aria-label",S[i]+" of 4");
-    for(var k=0;k<4;k++){var dot=el("i");if(k<S[i])dot.className="on";d.appendChild(dot)}row.appendChild(d);row.appendChild(el("div","ev",E[i]));box.appendChild(row)});
-  $("next").textContent="Total "+tot+" of 20. The patient ended at "+$("barlabel").textContent.toLowerCase()+". Try next time. "+["Name the feeling in your first sentence.","Say you are sorry in plain words.","Ask one open question before you offer a fix.","Say honestly what you can and cannot do.","End with what you will do and when."][low];
-  live=false;$("send").disabled=true;$("score").disabled=true;done[cur.n]=tot;try{localStorage.setItem("bh-public-sessions",JSON.stringify(done))}catch(e){}
-  var cf=$("conf");cf.textContent="";function line(v){$("result").textContent=pid()+" | SESSION "+cur.n+" | SCORE "+tot+" OF 20 | END FRUSTRATION "+anger+" | CONFIDENCE "+(v||"not yet rated")}
-  for(var v=1;v<=5;v++)(function(v){var b=el("button","btn ghost",String(v));b.type="button";b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){Array.prototype.forEach.call(cf.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");line(v)});cf.appendChild(b)})(v);
-  line(0);$("scorecard").hidden=false;renderGrid();$("scorecard").scrollIntoView({behavior:"smooth"});
-}
-function endLive(){if(!live)return;live=false;mark(pid()+"  |  SESSION "+cur.n+" END");$("anamframe").removeAttribute("src");$("live").hidden=true;$("endlive").hidden=true;
-  $("livehead").hidden=false;$("scores").hidden=true;$("next").textContent="Thank you. Trained raters will score this conversation from the recording.";
-  var cf=$("conf");cf.textContent="";function line(v){$("result").textContent=pid()+" | SESSION "+cur.n+" | CONFIDENCE "+(v||"not yet rated")}
-  for(var v=1;v<=5;v++)(function(v){var b=el("button","btn ghost",String(v));b.type="button";b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){Array.prototype.forEach.call(cf.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");line(v)});cf.appendChild(b)})(v);
-  line(0);$("scorecard").hidden=false;done[cur.n]="live";try{localStorage.setItem("bh-public-sessions",JSON.stringify(done))}catch(e){}renderGrid()}
-$("endlive").addEventListener("click",endLive);
-$("begin").addEventListener("click",begin);$("send").addEventListener("click",send);
-$("say").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
-$("score").addEventListener("click",score);$("reset").addEventListener("click",function(){load(cur)});
-var q=new URLSearchParams(location.search);if(q.get("pid"))$("pid").value=q.get("pid").slice(0,12);
-var s0=parseInt(q.get("s"),10);load(SC[(s0>=1&&s0<=12)?s0-1:0]);
+$("go").addEventListener("click",start);$("end").addEventListener("click",end);
+$("pid").addEventListener("keydown",function(e){if(e.key==="Enter")start()});
+window.__williams=williams;window.__rowFor=rowFor;
 })();
 </script></body></html>
