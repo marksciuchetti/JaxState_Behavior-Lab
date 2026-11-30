@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Practice conversation</title>
+<style>
+:root{--bg:#f6f5f3;--panel:#fff;--ink:#26262a;--muted:#63636b;--line:#dcdad6;--accent:#b81d24;--info:#2b5c8a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5;display:flex;flex-direction:column}
+h1{font-family:Georgia,serif;font-size:1.5rem;margin:0}
+p{margin:0}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:3px solid var(--accent);background:var(--panel)}
+.top .tag{font-family:Consolas,monospace;font-size:.85rem;color:var(--muted)}
+.wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 28px;max-width:640px;width:100%;display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.95rem;color:var(--muted)}
+input,select{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);color:var(--ink);font-size:1.1rem}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 26px;font-weight:600;font-size:1.05rem;cursor:pointer;align-self:flex-start}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--accent);font-size:.95rem;min-height:1.4em}
+#live{flex:1;width:100%;max-width:1100px;display:flex;flex-direction:column;gap:10px;min-height:0}
+#live iframe{flex:1;width:100%;min-height:300px;border:0;border-radius:12px;background:#111}
+.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar p{color:var(--muted);font-size:.95rem;max-width:70ch}
+.marker{position:fixed;left:0;right:0;top:0;background:var(--ink);color:#fff;font-family:Georgia,serif;font-weight:700;font-size:1.3rem;text-align:center;padding:14px;letter-spacing:.04em;z-index:5}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="marker" id="marker" hidden></div>
+<div class="top"><h1 id="title">Practice conversation</h1><span class="tag" id="tag"></span></div>
+<div class="wrap">
+  <div class="card" id="setup">
+    <p>Enter the same participant code and session number you gave in the survey. You will then meet a fictional patient or family member. Speak to them as you would at work.</p>
+    <label for="pid">Participant code<input id="pid" type="text" maxlength="12" autocomplete="off" placeholder="For example P07"></label>
+    <label for="sess">Session number<select id="sess"></select></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="go" type="button">Meet the patient</button>
+  </div>
+  <div id="live" hidden>
+    <div class="bar"><p id="setting"></p><button class="btn ghost" id="end" type="button">I am finished</button></div>
+    <iframe id="frame" title="Patient video conversation" allow="microphone; autoplay; camera"></iframe>
+    <p style="color:var(--muted);font-size:.9rem;text-align:center">Press Start call in the video and allow the microphone. The patient is not real. Do not mention any real patient or coworker by name.</p>
+  </div>
+  <div class="card" id="done" hidden>
+    <h1>Conversation complete</h1>
+    <p>Thank you. Now continue to the next step of the study to answer the closing questions.</p>
+    <p class="tag" id="result" style="font-family:Consolas,monospace;color:var(--muted)"></p>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+/* The 12 patients. The number is the scenario, not the session. */
+var P=[null,
+ {id:"1381dfb5-00a4-4679-8255-71f4add6d854",who:"Daniel Reyes",kind:"waiting",setting:"You work the emergency department front desk. Mr. Reyes has waited almost three hours with his elderly mother, who has belly pain."},
+ {id:"d032eb82-78cf-4d50-b53a-226b951483b0",who:"Monica Ellis",kind:"late",setting:"You work clinic check-in. Ms. Ellis arrived 25 minutes late for her appointment. Policy says visits more than 15 minutes late are rescheduled."},
+ {id:"d7e0dd28-f59e-5396-afe2-35340393d57f",who:"Harold Pike",kind:"late and waiting",setting:"You are a medical assistant. Mr. Pike arrived 15 minutes late, was worked into the schedule, and has now waited 90 minutes."},
+ {id:"d0227f96-d2fb-4719-8da5-1b193f445408",who:"Tasha Monroe",kind:"waiting",setting:"You work the outpatient lab desk. Ms. Monroe has been fasting since last night and has waited over an hour past her time."},
+ {id:"9146bcce-f92c-4a56-890a-4fe051ad03dc",who:"Carla Benton",kind:"waiting",setting:"You are a nurse on a medical unit. Ms. Benton was told at 8:00 a.m. she would go home today. It is 3:30 p.m. and her sister is waiting."},
+ {id:"fe1e61a5-0659-4287-a8a8-2b0ecec647d0",who:"Greg Lawson",kind:"late",setting:"You work surgery registration. Mr. Lawson arrived 40 minutes after his check-in time. His procedure may be moved to later in the day."},
+ {id:"fcc4c12e-32dc-4ba1-a6c4-5a44e0baac60",who:"Tom Hadley",kind:"other",setting:"You work in patient access. Mr. Hadley calls about a bill he believes he already paid at his visit."},
+ {id:"9068bb3b-ea6b-4f4f-b8fd-fca9f373433c",who:"Denise Carter",kind:"late and waiting",setting:"You are a charge nurse. Ms. Carter arrived 20 minutes late for a family meeting about her father. The doctor left for an emergency and she has waited an hour."},
+ {id:"3695fd5a-b7cb-4f16-a60a-66231286519b",who:"Robert Nash",kind:"waiting",setting:"You are a nurse. Mr. Nash says his wife pressed the call light for pain medicine 40 minutes ago and nobody came."},
+ {id:"6521eb71-4999-47a8-8471-75338ce46f8e",who:"Alicia Gomez",kind:"late",setting:"You work at the infusion center. Ms. Gomez arrived 30 minutes late and there may not be time to finish her treatment before closing."},
+ {id:"d6442b48-d652-45a9-888d-4f263d0afb4e",who:"Marcus Bell",kind:"late and waiting",setting:"You work imaging reception. Mr. Bell arrived 10 minutes late, lost his slot, and has waited two hours for an opening."},
+ {id:"b24f77f0-f34c-4a5d-801d-2fc6131040cd",who:"Evelyn Shaw",kind:"other",setting:"You are a unit manager. Mrs. Shaw says her hearing aids went missing when she was moved to a new room."}];
+var N=12;
+/* Williams Latin square. Each scenario appears once in every session position across 12 participants,
+   and each scenario follows every other scenario exactly once. Row = participant, column = session. */
+function williams(row,col){var a=[0],lo=1,hi=N-1;for(var j=1;j<N;j++){a.push(j%2?lo++:hi--)}return (a[col]+row)%N+1}
+function rowFor(code){var m=code.match(/\d+/);var n;if(m){n=parseInt(m[0],10)}else{n=0;for(var i=0;i<code.length;i++)n=(n*31+code.charCodeAt(i))%9973}return ((n-1)%N+N)%N}
+var q=new URLSearchParams(location.search);
+for(var i=1;i<=N;i++){var o=document.createElement("option");o.value=i;o.textContent="Session "+i;$("sess").appendChild(o)}
+if(q.get("pid"))$("pid").value=q.get("pid").slice(0,12);
+var s0=parseInt(q.get("session"),10);if(s0>=1&&s0<=N)$("sess").value=s0;
+var forced=parseInt(q.get("scenario"),10);
+var cur=null,code="",sess=0;
+function mark(t){var m=$("marker");m.textContent=t;m.hidden=false;setTimeout(function(){m.hidden=true},2500)}
+function start(){
+  code=($("pid").value||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");sess=parseInt($("sess").value,10);
+  if(!code){$("err").textContent="Please enter your participant code.";$("pid").focus();return}
+  var sc=(forced>=1&&forced<=N)?forced:williams(rowFor(code),sess-1);cur=P[sc];
+  $("setup").hidden=true;$("live").hidden=false;$("setting").textContent=cur.setting;
+  $("tag").textContent=code+" | session "+sess+" | scenario "+sc;
+  mark(code+"  |  SESSION "+sess+"  |  SCENARIO "+sc+" START");
+  $("frame").src="https://lab.anam.ai/frame/"+cur.id;window.__sc=sc;
+}
+function end(){
+  $("frame").removeAttribute("src");$("live").hidden=true;$("done").hidden=false;
+  mark(code+"  |  SESSION "+sess+"  |  SCENARIO "+window.__sc+" END");
+  $("result").textContent=code+" | session "+sess+" | scenario "+window.__sc+" | "+cur.kind;
+}
+$("go").addEventListener("click",start);$("end").addEventListener("click",end);
+$("pid").addEventListener("keydown",function(e){if(e.key==="Enter")start()});
+window.__williams=williams;window.__rowFor=rowFor;
+})();
+</script></body></html>
