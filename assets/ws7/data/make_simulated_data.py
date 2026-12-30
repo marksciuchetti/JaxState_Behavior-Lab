@@ -4,7 +4,7 @@ make_simulated_data.py
 ======================
 SIMULATED EXPORT BUNDLE GENERATOR for Workshop 7: exporting, opening, checking, cleaning, and
 merging iMotions Lab 11.1 data into an analysis ready data set.
-Martin's Family Clothing Consumer Behavior Research Laboratory, Jacksonville State University
+Martin's Family Clothing Behavioral Lab, Jacksonville State University
 
 EVERYTHING THIS SCRIPT WRITES IS SIMULATED. No person was recorded, no camera or sensor was
 switched on, and no file from a lab study was used. The numbers come from the probability model

@@ -1,7 +1,7 @@
 # =============================================================================
 # analysis.R
 # Workshop 7: three simple tests that the MERGED data make possible
-# Martin's Family Clothing Consumer Behavior Research Laboratory, JSU
+# Martin's Family Clothing Behavioral Lab, JSU
 #
 # SIMULATED DATA. This script reads analysis_ready_long.csv and analysis_ready_wide.csv, which
 # prepare_data.R built from the SIMULATED export bundle (make_simulated_data.py). No person was

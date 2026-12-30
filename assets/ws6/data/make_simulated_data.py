@@ -5,7 +5,7 @@ make_simulated_data.py
 SIMULATED DATA GENERATOR for Workshop 6: remote studies with iMotions. Webcam eye tracking and
 webcam facial expression analysis (Affectiva AFFDEX) collected online through Remote Data Collection
 (RDC), built in iMotions Lab 11.1, and processed in iMotions Lab after the download.
-Martin's Family Clothing Consumer Behavior Research Laboratory, Jacksonville State University
+Martin's Family Clothing Behavioral Lab, Jacksonville State University
 
 EVERYTHING THIS SCRIPT WRITES IS SIMULATED. No person was recorded and no webcam was switched on.
 The numbers are drawn from the probability model documented below so that students can practice the

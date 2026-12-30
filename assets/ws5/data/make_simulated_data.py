@@ -4,7 +4,7 @@ make_simulated_data.py
 ======================
 SIMULATED DATA GENERATOR for Workshop 5: EEG frontal alpha asymmetry (FA) with the Neuroelectrics
 Enobio 8 (NIC2 and Lab Streaming Layer) in iMotions Lab 11.1, two video commercials
-Martin's Family Clothing Consumer Behavior Research Laboratory, Jacksonville State University
+Martin's Family Clothing Behavioral Lab, Jacksonville State University
 
 EVERYTHING THIS SCRIPT WRITES IS SIMULATED. No person was recorded. The numbers are drawn from the
 probability model documented below so that students can practice the analysis steps on files that

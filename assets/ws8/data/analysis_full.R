@@ -1,7 +1,7 @@
 # =============================================================================
 # analysis_full.R  (SIMULATED DATA, teaching only)
 # Workshop 8: analyzing and reporting results. The full analysis of the SIMULATED Multimodal Ad Study
-# Martin's Family Clothing Consumer Behavior Research Laboratory, JSU
+# Martin's Family Clothing Behavioral Lab, JSU
 #
 # SIMULATED DATA. This script reads the analysis ready files that Workshop 7 built from a SIMULATED
 # export bundle (make_simulated_data.py, seed 20271231). No person was recorded, no sensor was switched

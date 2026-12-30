@@ -4,7 +4,7 @@ make_simulated_data.py
 ======================
 SIMULATED DATA GENERATOR for Workshop 2: Screen Based Eye Tracking of Television Commercials
 (analysis session)
-Martin's Family Clothing Consumer Behavior Research Laboratory, Jacksonville State University
+Martin's Family Clothing Behavioral Lab, Jacksonville State University
 
 EVERYTHING THIS SCRIPT WRITES IS SIMULATED. No viewer was recorded. The numbers are drawn
 from the probability model documented below so that students can practice the analysis

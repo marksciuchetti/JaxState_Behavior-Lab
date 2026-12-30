@@ -54,4 +54,4 @@
 - Lakens, D. (2022). Sample size justification. *Collabra: Psychology, 8*(1), Article 33267. https://doi.org/10.1525/collabra.33267
 - Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration revolution. *Proceedings of the National Academy of Sciences, 115*(11), 2600-2606. https://doi.org/10.1073/pnas.1708274114
 - iMotions manuals (local copies in `ws9/manuals_src`): Designing Your Research Study; Using a Test Plan for Study Design; Using the iMotions Study Builder; Respondent informed consent and data privacy FAQ; Sample Data Collection Scripts; Staffing; How to properly sanitize your data collection site between participants.
-- The lab procedure manual (Martin's Family Clothing Consumer Behavior Research Laboratory).
+- The lab procedure manual (Martin's Family Clothing Behavioral Lab).

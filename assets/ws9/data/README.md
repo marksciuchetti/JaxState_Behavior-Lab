@@ -2,7 +2,7 @@
 
 **PLANNED STUDY, SIMULATED PLANNING DATA.** Nothing in this folder comes from a real participant. Every power value was computed from simulated data sets (`plan_power.R`, seed 20270208), every planning value comes from the SIMULATED Multimodal Ad Study of Workshops 7 and 8 (seed 20271231) or is labeled as a judgment, and every date is a placeholder. ALTAVO and BRENLOW are invented brands, the client is fictional, and participants and staff carry codes only (P01, R01, X01; S1 to S6). The consent form is a TEACHING MODEL that must be replaced by the current JSU IRB template and approved before any use. No number here may be quoted as a finding.
 
-Martin's Family Clothing Consumer Behavior Research Laboratory, Jacksonville State University. Workshop 9 turns the series back to the start of a study: from a question to a comparison, a design, a sample size, a counterbalanced order, a session schedule, a consent form, an IRB submission, a pilot, and a preregistered analysis plan.
+Martin's Family Clothing Behavioral Lab, Jacksonville State University. Workshop 9 turns the series back to the start of a study: from a question to a comparison, a design, a sample size, a counterbalanced order, a session schedule, a consent form, an IRB submission, a pilot, and a preregistered analysis plan.
 
 ---
 

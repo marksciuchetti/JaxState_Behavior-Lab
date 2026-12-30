@@ -4,7 +4,7 @@ make_simulated_data.py
 ======================
 SIMULATED DATA GENERATOR for Workshop 4: Skin Conductance (GSR) and Heart Rate (PPG) with the
 Shimmer3 GSR+ in iMotions Lab 11.1, arousal during two video commercials
-Martin's Family Clothing Consumer Behavior Research Laboratory, Jacksonville State University
+Martin's Family Clothing Behavioral Lab, Jacksonville State University
 
 EVERYTHING THIS SCRIPT WRITES IS SIMULATED. No person was recorded. The numbers are drawn from
 the probability model documented below so that students can practice the analysis steps on

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Prepared for** | ALTAVO brand team (fictional client) |
-| **Prepared by** | Martin's Family Clothing Consumer Behavior Research Laboratory, Jacksonville State University (teaching model) |
+| **Prepared by** | Martin's Family Clothing Behavioral Lab, Jacksonville State University (teaching model) |
 | **Study dates** | November 16 to 20, 2026 (simulated) |
 | **Test material** | Two 30-second video ads: ALTAVO "Hiking" (Ad_A) and BRENLOW "Cycling" (Ad_B, the comparison ad) |
 | **Viewers** | 24 recruited, 22 analyzed (2 removed for poor eye tracking or face video quality) |

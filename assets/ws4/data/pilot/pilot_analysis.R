@@ -1,7 +1,7 @@
 # =============================================================================
 # pilot_analysis.R
 # Workshop 4: reading and analyzing a REAL iMotions Sensor Data export
-# Martin's Family Clothing Consumer Behavior Research Laboratory, JSU
+# Martin's Family Clothing Behavioral Lab, JSU
 #
 # REAL DATA, shared with permission. 001_PILOT01.csv is the Sensor Data export of a pilot
 # recorded on the lab computer on October 12, 2026 (iMotions Lab 11.1.47136.14, study

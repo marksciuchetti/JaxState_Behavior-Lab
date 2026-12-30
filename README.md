@@ -1,6 +1,6 @@
 # iMotions Workshop Series
 
-Student workshops for the Martin's Family Clothing Consumer Behavior Research Laboratory (Jacksonville State University). Published with GitHub Pages from the main branch.
+Student workshops for the Martin's Family Clothing Behavioral Lab (Jacksonville State University). Published with GitHub Pages from the main branch.
 
 - index.html: the workshop list (site home page)
 - workshops/: one self contained HTML page per workshop (Workshop 1: the Neon glasses; Workshop 2: the Aurora; Workshop 3: AFFDEX facial expression analysis; Workshop 4: the Shimmer3 GSR+; Workshop 5: the Enobio 8 EEG; Workshop 6: Remote Data Collection with webcam eye tracking; Workshop 7: exporting, cleaning, and merging data; Workshop 8: analysis and the client report; Workshop 9: study design, consent, and the IRB)

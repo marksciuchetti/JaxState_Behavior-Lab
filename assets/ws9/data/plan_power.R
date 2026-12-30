@@ -1,7 +1,7 @@
 # =============================================================================
 # plan_power.R  (PLANNED STUDY; SIMULATED DATA; teaching only)
 # Workshop 9: study design, consent, and the IRB. The planning toolkit for the follow up study
-# Martin's Family Clothing Consumer Behavior Research Laboratory, JSU
+# Martin's Family Clothing Behavioral Lab, JSU
 #
 # PLANNED AND SIMULATED. Nothing in this script comes from a real participant. The script plans the
 # FOLLOW UP study that Workshop 8 called for ("What the next study needs", ws8/data/results_text.md).
